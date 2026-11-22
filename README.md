@@ -216,6 +216,14 @@ Afegir una app hi és:
 Si una app recull o envia alguna cosa, això ja no és una fila: cal tornar a
 escriure les seccions generals, perquè deixarien de ser veritat.
 
+## Les llicències
+
+`licenses.html` (enllaçada al peu de la portada) té una secció per a cada app que porta codi
+d'altres, i només aquestes; ara, només Vistes (three.js, earcut i Chromium). Els textos legals hi
+van tal com són, en anglès i en un `<pre>`, i surten del mateix `Acknowledgements.txt` que porta
+l'app a dins (`Apps/Vistes/Vistes/`): si canvia l'un, ha de canviar l'altre. És l'arxiu de dins de
+l'app el que compleix les llicències; la pàgina és perquè es puguin llegir (David, 22/11).
+
 ## Desplegar a GitHub Pages
 
 Es publica fent push a `main` del repositori de la web (`env -u GH_TOKEN -u GITHUB_TOKEN`). El fitxer

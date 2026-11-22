@@ -203,6 +203,7 @@ const I18N = {
 
     "foot.support": "Questions, bugs, ideas. Write to us and a person answers.",
     "foot.privacy": "Privacy",
+    "foot.licenses": "Licenses",
     "foot.top": "Back to top",
     "foot.made": "Made in Catalonia.",
 
@@ -234,7 +235,16 @@ const I18N = {
     "privacy.p5": "Because we collect nothing, our apps are safe for any age.",
     "privacy.h6": "Getting in touch",
     "privacy.p6": "Write to info@mintacafe.com and a person answers.",
-    "privacy.back": "Back to Minta Cafè"
+    "privacy.back": "Back to Minta Cafè",
+
+    /* licenses.html */
+    "html.title.licenses": "Licenses · Minta Cafè",
+    "licenses.title": "Licenses",
+    "licenses.lede": "Some of our apps include code adapted from open-source projects. Their licenses ask that the notices go with every copy, so each app carries them inside, and here they are too.",
+    "licenses.updated": "Last updated: November 2026",
+    "licenses.english": "The license texts are legal documents and stay in their original English.",
+    "licenses.vistes": "Vistes draws its room live with its own 3D engine, which follows three.js and uses earcut to turn shapes into triangles. Its music goes through a compressor adapted from Chromium's Web Audio. In the app, the notices are under Licenses, at the foot of the settings panel.",
+    "licenses.chromium": "Chromium, the Web Audio dynamics compressor"
   },
 
   ca: {
@@ -407,6 +417,7 @@ const I18N = {
 
     "foot.support": "Dubtes, errors, idees. Escriu-nos i et contesta una persona.",
     "foot.privacy": "Privadesa",
+    "foot.licenses": "Llicències",
     "foot.top": "Torna a dalt",
     "foot.made": "Fet a Catalunya.",
 
@@ -437,7 +448,16 @@ const I18N = {
     "privacy.p5": "Com que no recollim res, les nostres apps són segures per a qualsevol edat.",
     "privacy.h6": "Contacte",
     "privacy.p6": "Escriu a info@mintacafe.com i et contesta una persona.",
-    "privacy.back": "Torna a Minta Cafè"
+    "privacy.back": "Torna a Minta Cafè",
+
+    /* licenses.html */
+    "html.title.licenses": "Llicències · Minta Cafè",
+    "licenses.title": "Llicències",
+    "licenses.lede": "Algunes de les nostres apps porten codi adaptat de projectes de codi obert. Les seves llicències demanen que els avisos acompanyin cada còpia, així que cada app els porta a dins, i aquí també els tens.",
+    "licenses.updated": "Darrera actualització: novembre del 2026",
+    "licenses.english": "Els textos de les llicències són documents legals i es queden en anglès, la llengua original.",
+    "licenses.vistes": "Vistes dibuixa la seva habitació en directe amb un motor 3D propi, que segueix three.js i fa servir earcut per convertir les formes en triangles. La música passa per un compressor adaptat del Web Audio de Chromium. A l'app, els avisos són a Llicències, al peu del panell d'ajustos.",
+    "licenses.chromium": "Chromium, el compressor del Web Audio"
   }
 };
 
