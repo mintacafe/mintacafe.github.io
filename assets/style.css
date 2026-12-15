@@ -552,10 +552,22 @@ a:hover { color: var(--terracotta); }
 #brillantor { --say: var(--say-brillantor); }
 #vistes     { --say: var(--say-vistes); }
 
-.app__head { grid-area: head; display: flex; align-items: center; gap: 1.1rem; }
+.app__head {
+  grid-area: head;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 1.1rem;
+}
 .app__head h2 { margin: 0; }
 .app__icon { width: 64px; height: 64px; }
 .app__kind { margin: .1rem 0 0; color: var(--ink-2); font-size: .98rem; }
+/* The store button again, under the name, for whoever has made up their mind
+   before reaching the end of the text. A size smaller than the one down there,
+   so the name still leads. */
+.store--head { grid-column: 2; margin-top: .85rem; }
+.store--head .btn--store { padding: .45em 1.1em; gap: .5rem; }
+.store--head .btn__glyph { width: 17px; height: 22px; }
+.store--head .btn__stack small { font-size: .62rem; }
+.store--head .btn__stack strong { font-size: .94rem; }
+.store--head .soon { font-size: .9rem; }
 .tagline {
   grid-area: tag;
   margin: 1.1rem 0 1.2rem;

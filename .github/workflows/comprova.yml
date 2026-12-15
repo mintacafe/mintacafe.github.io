@@ -1,0 +1,25 @@
+# Que el web digui el mateix que app.js i que l'App Store, a cada push a main
+# i cada dia: una app pot sortir sola (el llançament automàtic) sense que
+# ningú toqui el web. Si falla, GitHub ho avisa per correu. Vegeu el README,
+# «Comprovar el web: app.js i l'App Store».
+name: Comprova el web
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 7 * * *"   # cada dia a les 7:17 UTC (les 8:17 d'aquí a l'hivern)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comprova:
+    # Només al repositori que publica, no a la còpia privada: un sol correu.
+    if: github.repository == 'mintacafe/mintacafe.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 Tools/comprova.py

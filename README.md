@@ -31,7 +31,8 @@ D'amunt a avall:
 4. **Els panells** (`section.app`). Cada app és en un panell translúcid, el mateix per a totes
    (`--panel`), perquè els capítols quedin clarament a part. El color de cada app és el de la seva
    frase, les xifres i les vinyetes (`--say-<app>`, de dia i de nit, a dalt de `style.css`). Dins:
-   icona, nom, què és, la frase, l'art i el text (un paràgraf, tres punts i el botó de la botiga).
+   icona, nom, què és i el botó de la botiga (més petit, per a qui ja s'ha decidit), la frase, l'art
+   i el text (un paràgraf, tres punts i el botó de la botiga una altra vegada).
    En pantalla ampla l'art va a un costat i el text a l'altre, alternant; al mòbil, nom, frase, art
    i text. (Abans cada app tenia una franja del seu color; David, 7/11: «millor sense».)
 5. **El compromís**, **Al foc** i el peu.
@@ -133,6 +134,10 @@ Web/
 │   ├── confitura-faces.js  les cares de la Confitura
 │   ├── icons/<app>.webp    icones de 192 px, de l'AppIcon de cada app
 │   └── <app>-dia.jpg, -nit.jpg   captures, de dia i de nit
+├── Tools/
+│   └── comprova.py         avisa si l'HTML no diu el mateix que app.js, o app.js que l'App Store
+├── .github/workflows/
+│   └── comprova.yml        el passa cada dia i a cada push, i avisa per correu si falla
 ├── CNAME                   domini personalitzat de GitHub Pages
 └── .nojekyll               serveix els fitxers tal com són
 ```
@@ -149,9 +154,11 @@ Web/
 4. **Una pantalla a l'aparador**: una imatge a `assets/aparador/` i el seu `<li class="vitrina">`.
 5. **Els textos** als dos idiomes de `app.js`: `<app>.kind`, `.tagline`, `.body`, `.f1`–`.f3`,
    `.caption`, i l'`alt` de les captures. Pensant en qui la voldria, no com una llista de funcions.
-6. **L'enllaç de la botiga** a `STORE_LINKS` (buit mentre no hi sigui) i **la fila de privadesa**.
+6. **L'enllaç de la botiga** a `STORE_LINKS` i als dos botons del panell (mentre no hi sigui, buit
+   i `is-soon`: vegeu «Enllaços de l'App Store») i **la fila de privadesa**.
 7. **Si és de Mac**, a l'aparador porta la icona a la cantonada: `<img class="vitrina__badge icon
    icon--mac" …>` just després del seu `.vitrina__glass`.
+8. **`python3 Tools/comprova.py`**, que avisa si l'HTML no diu el mateix que `app.js`.
 
 ## Veure'l en local
 
@@ -192,12 +199,52 @@ pàgina tal com la veus. Les demos (Vitrall, Confitura) escolten el mateix canvi
 
 ## Enllaços de l'App Store
 
-Són a dalt de tot de `assets/app.js`, a `STORE_LINKS`, i és l'únic lloc on cal tocar. Amb la cadena
-buida, en lloc del botó surt «Aviat a l'App Store»; quan hi poses una URL, surt el botó. Les de Mac
-porten `?mt=12`.
+Manen els de dalt de tot de `assets/app.js`, a `STORE_LINKS`. Amb la cadena buida, en lloc del botó
+surt «Aviat a l'App Store»; quan hi poses una URL, surt el botó. Les de Mac porten `?mt=12`.
 
-A la carta, les que encara no hi són porten «aviat» al costat del nom: quan surtin, cal treure aquest
-`<small class="dish__soon">` a mà.
+L'HTML diu el mateix, perquè sense JavaScript (o abans que s'executi) el botó també porti a la
+botiga: cada panell té dos botons, un sota el nom i l'altre al final del text, i tots dos porten
+l'`href` de `STORE_LINKS`. Les apps que encara no hi són porten `is-soon` a la caixa (`<div
+class="store is-soon" …>`), que amaga el botó i ensenya l'«aviat», i a la carta, «aviat» al costat
+del nom (`<small class="dish__soon">`).
+
+Quan surti una app, doncs: l'enllaç a `STORE_LINKS` i als dos botons, fora els dos `is-soon` i fora
+l'«aviat» de la carta. Si te'n deixes res, `python3 Tools/comprova.py` t'ho diu.
+
+## Comprovar el web: app.js i l'App Store
+
+```bash
+python3 Tools/comprova.py                 # l'HTML amb app.js, i app.js amb l'App Store
+python3 Tools/comprova.py --sense-botiga  # només l'HTML amb app.js, sense xarxa
+```
+
+Amb JavaScript, `app.js` reescriu la pàgina amb `STORE_LINKS` i l'I18N; sense, es llegeix l'HTML tal
+com és, i és també el que llegeixen els cercadors. Si no diuen el mateix, qui no té JavaScript veu
+una altra cosa (com el Vitrall, que deia «The app has 300» quan l'I18N ja deia «fins a 8×8»). El
+guió mira els `.html` de l'arrel i avisa, amb el fitxer i la línia, de cada botó sense l'enllaç de
+`STORE_LINKS` o sense `is-soon`, de cada «aviat» de la carta que ja no toca o que hi falta, i de cada
+text, `alt` o `aria-label` que no és el de l'I18N anglès o que no hi és en tots dos idiomes.
+
+I pregunta a l'App Store quines apps nostres es venen: la consulta pública d'Apple
+(`itunes.apple.com/lookup` amb el número de desenvolupador), sense claus, de totes les plataformes i
+sense haver de saber el número de les que encara no hi són. Avisa si se'n ven alguna que el web no
+enllaça, i amb quin enllaç; si `STORE_LINKS` en porta alguna que no es ven o amb un enllaç que no és
+el de la botiga, i si una que es ven no té cap botó a l'HTML. Va ser el cas de Vistes: va sortir
+sola per a l'Apple TV l'1/12, i el web continuava dient «aviat».
+
+Si una app ja es ven però encara no la vols enllaçar, posa-la a `WAITING`, a dalt de
+`Tools/comprova.py`, amb el perquè: el guió l'esmenta cada vegada, sense fallar, i quan l'enllacis,
+o si deixa de vendre's, falla perquè la treguis, que no quedi tapant res. Ara hi ha Vistes (David,
+15/12): l'Apple TV ja la ven, però el panell diu «Apple TV i iPad», i l'iPad encara no hi és.
+
+Si tot quadra, ho diu i torna 0; si no, torna 1 (i 2 si no sap llegir `app.js` o no pot preguntar
+a la botiga).
+
+**Cada dia, tot sol.** Com que una app pot sortir sense que ningú toqui el web (el llançament
+automàtic), GitHub el passa cada dia a les 7:17 UTC i a cada push a `main`
+(`.github/workflows/comprova.yml`), i si falla, ho avisa per correu. Només al repositori que
+publica, no a la còpia. GitHub atura les tasques diàries d'un repositori públic que fa 60 dies que
+no es toca (abans n'avisa per correu): si passa, es torna a engegar a la pestanya Actions.
 
 ## La política de privadesa
 
@@ -227,7 +274,8 @@ l'app el que compleix les llicències; la pàgina és perquè es puguin llegir (
 ## Desplegar a GitHub Pages
 
 Es publica fent push a `main` del repositori de la web (`env -u GH_TOKEN -u GITHUB_TOKEN`). El fitxer
-`CNAME` apunta a `mintacafe.com` i el DNS del domini ja va cap a GitHub.
+`CNAME` apunta a `mintacafe.com` i el DNS del domini ja va cap a GitHub. Abans del push,
+`python3 Tools/comprova.py`.
 
 ## Coses que hi ha per decidir
 

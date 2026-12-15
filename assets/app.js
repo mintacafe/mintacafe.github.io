@@ -13,7 +13,9 @@
 /* ── 1. Store links ───────────────────────────────────────────
    Leave a string empty and the button gives way to a "Coming
    soon to the App Store" line. Fill it in and the button shows.
-   Nothing else needs changing.                                */
+   index.html says the same without JavaScript (the links, and
+   is-soon where there's none), and every app on sale has its
+   link here: Tools/comprova.py checks both, every day.        */
 const STORE_LINKS = {
   circell:    "https://apps.apple.com/us/app/circell/id6795101676",           // iPhone, live 2026-10-06
   brillantor: "https://apps.apple.com/us/app/brillantor/id6797081377?mt=12",  // Mac, live 2026-08-10
