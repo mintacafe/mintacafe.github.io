@@ -39,6 +39,9 @@ from pathlib import Path
 
 WEB = Path(__file__).resolve().parent.parent
 SITE = "https://mintacafe.com/"
+# El fitxer amb què Google Search Console sap que el web és nostre (David, 17/12/2026). No és cap pàgina: ni es
+# llegeix com una, ni va al sitemap. S'hi ha de quedar, o Google deixa de veure'l com a nostre.
+VERIFICATION = re.compile(r"google[0-9a-f]+\.html")
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input",
         "link", "meta", "source", "track", "wbr"}
 WORD = re.compile(r"\w+")
@@ -336,7 +339,7 @@ def main():
               "entre cometes dobles.")
         return 2
 
-    pages = sorted(WEB.glob("*.html"))
+    pages = sorted(path for path in WEB.glob("*.html") if not VERIFICATION.fullmatch(path.name))
     problems, buttons, texts = [], Counter(), 0
     for path in pages:
         found, count = html_problems(path, links, i18n, buttons)

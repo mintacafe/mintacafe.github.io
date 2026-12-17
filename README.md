@@ -293,6 +293,10 @@ obre `Tools/og.html` amb Chrome sense finestra i en fa la captura amb el mateix 
 alternatives `hreflang`. Les carpetes `ca/` i `en/` només hi redirigeixen, i no hi són.
 `robots.txt` ho deixa tot obert i diu on és el sitemap, perquè els cercadors el trobin sols.
 
+`google7cb5c139732ac97e.html` és el fitxer amb què **Google Search Console** sap que el web és nostre
+(el compte de David, 17/12/2026). **No l'esborris**: Google el torna a mirar, i sense ell deixa de
+veure el web com a nostre. No és cap pàgina, i `comprova.py` no el llegeix com una ni el demana al sitemap.
+
 ## Desplegar a GitHub Pages
 
 Es publica fent push a `main` del repositori de la web (`env -u GH_TOKEN -u GITHUB_TOKEN`). El fitxer
