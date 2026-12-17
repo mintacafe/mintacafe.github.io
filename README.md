@@ -127,6 +127,7 @@ Web/
 ├── index.html              la pàgina principal
 ├── privacy.html            política de privadesa (l'App Store en demana una URL)
 ├── sitemap.xml             les pàgines, en anglès i en català, per als cercadors
+├── robots.txt              tot obert, i on és el sitemap
 ├── assets/
 │   ├── style.css           paleta Solarpunk-Mint, sales de cada app, mode clar i fosc
 │   ├── app.js              enllaços, idiomes, Circell, Brillantor, Ploma, el moll, el tiquet
@@ -290,6 +291,7 @@ obre `Tools/og.html` amb Chrome sense finestra i en fa la captura amb el mateix 
 
 `sitemap.xml` porta les tres pàgines, cadascuna en anglès i en català (`?lang=ca`), amb les
 alternatives `hreflang`. Les carpetes `ca/` i `en/` només hi redirigeixen, i no hi són.
+`robots.txt` ho deixa tot obert i diu on és el sitemap, perquè els cercadors el trobin sols.
 
 ## Desplegar a GitHub Pages
 
