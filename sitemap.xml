@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every page of mintacafe.com, in English and in Catalan. The language is ?lang= (README: «Forçar la llengua per
+     URL»), and the ca/ and en/ folders only redirect there, so they aren't listed. A new page goes here too
+     (Tools/comprova.py says so). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://mintacafe.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mintacafe.com/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://mintacafe.com/?lang=ca"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mintacafe.com/"/>
+  </url>
+  <url>
+    <loc>https://mintacafe.com/?lang=ca</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mintacafe.com/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://mintacafe.com/?lang=ca"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mintacafe.com/"/>
+  </url>
+  <url>
+    <loc>https://mintacafe.com/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mintacafe.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://mintacafe.com/privacy.html?lang=ca"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mintacafe.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://mintacafe.com/privacy.html?lang=ca</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mintacafe.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://mintacafe.com/privacy.html?lang=ca"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mintacafe.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://mintacafe.com/licenses.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mintacafe.com/licenses.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://mintacafe.com/licenses.html?lang=ca"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mintacafe.com/licenses.html"/>
+  </url>
+  <url>
+    <loc>https://mintacafe.com/licenses.html?lang=ca</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mintacafe.com/licenses.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://mintacafe.com/licenses.html?lang=ca"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mintacafe.com/licenses.html"/>
+  </url>
+</urlset>

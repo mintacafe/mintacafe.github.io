@@ -11,7 +11,11 @@ Si no diuen el mateix, qui no té JavaScript veu una altra cosa. Mira els
   - un «aviat» de la carta que ja no toca, o que hi falta;
   - el que applyLang reescriu (data-i18n, data-i18n-alt, data-i18n-aria,
     el títol, el lang i el botó CA/EN) quan no és el de l'I18N anglès, o
-    quan la clau no hi és en tots dos idiomes.
+    quan la clau no hi és en tots dos idiomes;
+  - una pàgina que no és a sitemap.xml, en anglès i en català (?lang=ca), o
+    una adreça del sitemap que no és cap pàgina;
+  - qualsevol cosa que el web desi al navegador que no sigui la llengua
+    (LANG_KEY), perquè la privadesa diu que no en recorda res més.
 
 I pregunta a l'App Store quines apps nostres es venen ara mateix (la consulta
 pública d'Apple, sense claus): avisa si n'hi ha cap que el web no enllaça,
@@ -28,11 +32,13 @@ import sys
 import unicodedata
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 
 WEB = Path(__file__).resolve().parent.parent
+SITE = "https://mintacafe.com/"
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input",
         "link", "meta", "source", "track", "wbr"}
 WORD = re.compile(r"\w+")
@@ -277,6 +283,44 @@ def store_problems(links, buttons, live):
     return problems, notes
 
 
+# El que desa alguna cosa al navegador. La privadesa (privacy.p4, David 17/12/2026) diu que la web hi
+# recorda la llengua triada «i res més»: localStorage.setItem(LANG_KEY, …) i prou.
+KEEPS = re.compile(r"localStorage\.setItem\(\s*([^,)]*)|sessionStorage|document\.cookie|indexedDB|"
+                   r"caches\.open|serviceWorker")
+
+
+def storage_problems():
+    """Res del web desa res al navegador, tret de la llengua."""
+    found = []
+    for path in sorted(WEB.rglob("*.js")) + sorted(WEB.rglob("*.html")):
+        if ".git" in path.parts:
+            continue
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            for match in KEEPS.finditer(line):
+                if (match.group(1) or "").strip() == "LANG_KEY":
+                    continue
+                found.append(f"{path.relative_to(WEB)}:{number}: desa alguna cosa al navegador "
+                             f"({match.group(0).strip()}), i la privadesa diu que només hi recorda la "
+                             "llengua (privacy.p4)")
+    return found
+
+
+def sitemap_problems(pages):
+    """Cada pàgina de l'arrel, en anglès i en català, és a sitemap.xml, i el sitemap no porta res més."""
+    path = WEB / "sitemap.xml"
+    try:
+        listed = {loc.text.strip() for loc in ET.parse(path).getroot().iter(
+            "{http://www.sitemaps.org/schemas/sitemap/0.9}loc") if loc.text}
+    except (OSError, ET.ParseError) as error:
+        return [f"sitemap.xml: no el sé llegir ({error})"]
+    wanted = set()
+    for page in pages:
+        url = SITE if page.name == "index.html" else SITE + page.name
+        wanted |= {url, url + "?lang=ca"}
+    return ([f"sitemap.xml: hi falta {url}" for url in sorted(wanted - listed)]
+            + [f"sitemap.xml: {url} no és cap pàgina del web" for url in sorted(listed - wanted)])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--sense-botiga", action="store_true",
@@ -298,6 +342,8 @@ def main():
         found, count = html_problems(path, links, i18n, buttons)
         problems += found
         texts += count
+    sitemap = sitemap_problems(pages)
+    keeps = storage_problems()
 
     store, notes, live = [], [], None
     if not args.sense_botiga:
@@ -314,13 +360,19 @@ def main():
             print(f"App Store, a posta: {note}")
 
     names = ", ".join(path.name for path in pages)
-    if problems or store:
-        print("\n".join(problems + store))
-        total = len(problems) + len(store)
+    if problems or store or sitemap or keeps:
+        print("\n".join(problems + sitemap + keeps + store))
+        total = len(problems) + len(sitemap) + len(keeps) + len(store)
         why = []
         if problems:
             why.append("L'HTML és el que es veu sense JavaScript, i abans que s'executi, i "
                        "el que llegeixen els cercadors: ha de dir el mateix que app.js.")
+        if sitemap:
+            why.append("El sitemap diu als cercadors quines pàgines hi ha: hi han de ser "
+                       "totes, en les dues llengües, i res més.")
+        if keeps:
+            why.append("Si el web ha de recordar alguna cosa més, primer cal canviar la "
+                       "privadesa (privacy.p4, als dos idiomes) i després treure-ho d'aquí.")
         if store:
             why.append("El web ha de dur a la botiga tot el que s'hi ven, i res que no "
                        "s'hi vengui.")
@@ -330,7 +382,7 @@ def main():
     linked = sum(1 for url in links.values() if url)
     sold = "" if live is None else f", i els {linked} enllaços amb el que ven l'App Store"
     print(f"Tot quadra: {sum(buttons.values())} botons de la botiga i {texts} textos amb "
-          f"app.js ({names}){sold}.")
+          f"app.js ({names}), les {len(pages)} pàgines al sitemap, només la llengua al navegador{sold}.")
     return 0
 
 

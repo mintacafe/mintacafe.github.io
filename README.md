@@ -126,6 +126,7 @@ mai s'hi afegeix una dependència de fora, cal treure-ho.
 Web/
 ├── index.html              la pàgina principal
 ├── privacy.html            política de privadesa (l'App Store en demana una URL)
+├── sitemap.xml             les pàgines, en anglès i en català, per als cercadors
 ├── assets/
 │   ├── style.css           paleta Solarpunk-Mint, sales de cada app, mode clar i fosc
 │   ├── app.js              enllaços, idiomes, Circell, Brillantor, Ploma, el moll, el tiquet
@@ -133,9 +134,11 @@ Web/
 │   ├── vitrall.js / .css   el Vitrall jugable
 │   ├── confitura-faces.js  les cares de la Confitura
 │   ├── icons/<app>.webp    icones de 192 px, de l'AppIcon de cada app
+│   ├── og.png              la imatge d'un enllaç compartit (1200 × 630), feta amb Tools/og.sh
 │   └── <app>-dia.jpg, -nit.jpg   captures, de dia i de nit
 ├── Tools/
-│   └── comprova.py         avisa si l'HTML no diu el mateix que app.js, o app.js que l'App Store
+│   ├── comprova.py         avisa si l'HTML no diu el mateix que app.js, o app.js que l'App Store
+│   └── og.sh, og.html      fan assets/og.png a partir del tiquet
 ├── .github/workflows/
 │   └── comprova.yml        el passa cada dia i a cada push, i avisa per correu si falla
 ├── CNAME                   domini personalitzat de GitHub Pages
@@ -195,7 +198,8 @@ pàgina tal com la veus. Les demos (Vitrall, Confitura) escolten el mateix canvi
 (`langchange`).
 
 ⚠️ Si hi afegeixes pàgines noves, recorda fer-ne els dos redirectors a `ca/` i
-`en/`, o les rutes boniques donaran 404 per a aquella pàgina.
+`en/`, o les rutes boniques donaran 404 per a aquella pàgina, i posar-la a
+`sitemap.xml` en les dues llengües (`comprova.py` t'avisa si no hi és).
 
 ## Enllaços de l'App Store
 
@@ -263,6 +267,11 @@ Afegir una app hi és:
 Si una app recull o envia alguna cosa, això ja no és una fila: cal tornar a
 escriure les seccions generals, perquè deixarien de ser veritat.
 
+La secció del web (`privacy.p4`) diu que la web només recorda al navegador la
+llengua triada (`minta-lang`, a `localStorage`), i res més. `comprova.py`
+avisa si algun `.js` o `.html` hi desa res més (una altra clau, galetes,
+`sessionStorage`…): si cal, primer es canvia la política, als dos idiomes.
+
 ## Les llicències
 
 `licenses.html` (enllaçada al peu de la portada) té una secció per a cada app que porta codi
@@ -270,6 +279,17 @@ d'altres, i només aquestes; ara, només Vistes (three.js, earcut i Chromium). E
 van tal com són, en anglès i en un `<pre>`, i surten del mateix `Acknowledgements.txt` que porta
 l'app a dins (`Apps/Vistes/Vistes/`): si canvia l'un, ha de canviar l'altre. És l'arxiu de dins de
 l'app el que compleix les llicències; la pàgina és perquè es puguin llegir (David, 22/11).
+
+## La imatge per compartir i el sitemap
+
+Quan algú comparteix un enllaç a `mintacafe.com`, surt `assets/og.png` (`og:image` i
+`twitter:card` a `index.html`): el tiquet de «Com venem les coses», tal com el dibuixa la pàgina,
+amb la tassa i el nom al costat. 1200 × 630, de dia, en anglès i en euros. La fa `Tools/og.sh`, que
+obre `Tools/og.html` amb Chrome sense finestra i en fa la captura amb el mateix `style.css`,
+`app.js` i `preus.js` del web. **Torna-la a fer si canvia el tiquet, el preu del Vitrall o la marca.**
+
+`sitemap.xml` porta les tres pàgines, cadascuna en anglès i en català (`?lang=ca`), amb les
+alternatives `hreflang`. Les carpetes `ca/` i `en/` només hi redirigeixen, i no hi són.
 
 ## Desplegar a GitHub Pages
 
@@ -284,8 +304,6 @@ Es publica fent push a `main` del repositori de la web (`env -u GH_TOKEN -u GITH
 - **Botons de l'App Store.** Són fets a mà amb la tipografia del web. Apple
   demana el seu *badge* oficial per a la promoció; val la pena
   baixar-lo de l'Apple Marketing Resources i posar-lo al seu lloc.
-- **Imatge per compartir** (og:image). Posa'n una de 1200×630 a `assets/og.png` i afegeix
-  `<meta property="og:image" content="https://mintacafe.com/assets/og.png">`.
 
 ## Accessibilitat i detalls
 
